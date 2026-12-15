@@ -1,0 +1,21 @@
+**1. If songs.db contains the top 100 songs of one listener from 2018, how would you characterize their audio aura?**
+
+The listener's audio aura can be characterized by calculating the average energy, valence, and danceability of their top 100 songs.
+
+- Energy represents how energetic and intense the music is.
+- Valence represents how positive or happy the music sounds.
+- Danceability represents how suitable the music is for dancing.
+
+By looking at these three average values, we can understand the listener's overall music mood and preferences. Higher values indicate energetic, positive, and danceable music, while lower values indicate calmer or less cheerful music.
+
+**2. Why might this calculation not be representative of the listener? What better ways of calculating this aura would you propose?**
+
+This calculation might not accurately represent the listener because it considers only the average values of their top 100 songs. It does not consider how frequently each song was played, the listener's changing moods, or their different music preferences.
+
+A better way would be to:
+- Give more importance to songs played more frequently.
+- Consider the listener's listening habits over different months.
+- Include more features such as tempo, acousticness, and instrumentalness.
+- Calculate separate audio auras for different music genres or moods.
+
+This would provide a more accurate and personalized representation of the listener's music taste.
