@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode=='register' else 'Log in' }} | CareerCompass{% endblock %}
+{% block content %}
+<div class="auth-wrap"><form class="panel auth-form" method="post"><p class="eyebrow">WELCOME TO CAREERCOMPASS</p><h1>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h1>
+{% if mode=='register' %}<label>Your name<input name="name" required></label>{% endif %}
+<label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="8" required></label>
+<button class="button primary full">{{ 'Create account' if mode=='register' else 'Log in' }}</button>
+<p class="muted">{% if mode=='register' %}Already registered? <a href="{{ url_for('login') }}">Log in</a>{% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></form></div>
+{% endblock %}
