@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?:What gave it away was how much sort1's runtime changed depending on how the input was arranged. On the sorted list it flew through in about 0.005 seconds, but on the reversed list it took almost ten times as long, around 0.046 seconds. That kind of huge swing only really makes sense for bubble sort. If the list is already sorted, bubble sort can go through it once, notice it never had to swap anything, and quit early — that's why it was so fast. But if the list is completely reversed, every single adjacent pair is out of order, so it has to do the maximum number of swaps possible, which is why it slowed down so much. No other algorithm we looked at has that kind of dramatic best-case/worst-case split tied directly to whether the list starts out sorted or backwards.
+
+sort2 uses: merge sort
+
+How do you know?: sort2 was the fastest program overall, and more importantly, it barely changed at all no matter what I threw at it — random, reversed, or sorted, the times stayed close together (0.008, 0.005, 0.003 seconds). That consistency is the real tell. Merge sort doesn't really care about the starting order of the list, because it always splits the list in half over and over and merges the pieces back together — it does roughly the same amount of work every time regardless of how "unsorted" the input was to begin with. That's also why it stayed so much faster than the other two: it's just a more efficient algorithm in general, especially as the list gets bigger.
+
+sort3 uses: selection sort
+
+How do you know?: sort3 didn't show the dramatic speedup on sorted input that sort1 did, but it also wasn't as consistently fast as sort2. Its times stayed relatively close together across all three input types (0.035, 0.031, 0.023 seconds) — a little faster on sorted input, but nowhere near the ten-times difference we saw with sort1. That fits selection sort well: it works by repeatedly scanning through the unsorted part of the list to find the smallest remaining value, and it does that scan every single time no matter what order the list started in. There's no shortcut it can take advantage of when the list happens to already be sorted, so its performance stays fairly steady — just consistently doing O(n²) work.
