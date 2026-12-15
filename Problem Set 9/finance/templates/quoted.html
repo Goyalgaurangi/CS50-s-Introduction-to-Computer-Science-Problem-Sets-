@@ -1,0 +1,12 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Quote{% endblock %}
+
+{% block main %}
+<h3>{{ stock.name }} ({{ stock.symbol }})</h3>
+
+<p>Price: {{ stock.price | usd }}</p>
+
+<a href="/buy" class="btn btn-primary">Buy Stock</a>
+{% endblock %}
