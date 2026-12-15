@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CareerCompass{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">Career<span>Compass</span></a>
+  <nav>
+    <a href="{{ url_for('careers') }}">Explore careers</a>
+    <a href="{{ url_for('quiz') }}">Career quiz</a>
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}">My dashboard</a>
+      <a href="{{ url_for('logout') }}">Log out</a>
+      <span class="welcome">Hi, {{ current_user }}</span>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>CareerCompass · Explore possibilities, one step at a time.</footer>
+</body>
+</html>

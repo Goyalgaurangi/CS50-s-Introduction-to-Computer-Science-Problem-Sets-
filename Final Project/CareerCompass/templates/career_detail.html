@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ career.title }} | CareerCompass{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('careers') }}">← All careers</a>
+<div class="detail-header"><span class="pill">{{ career.category }}</span><h1>{{ career.title }}</h1><p>{{ career.summary }}</p>
+<form method="post" action="{{ url_for('save_career', career_id=career.id) }}"><button class="button secondary">{{ '♥ Saved' if saved else '♡ Save this career' }}</button></form></div>
+<div class="detail-grid">
+  <section class="panel"><h2>What does this role involve?</h2><p>{{ career.daily_work }}</p><h2>Skills to build</h2><p>{{ career.skills }}</p><h2>Education and entry routes</h2><p>{{ career.education }}</p></section>
+  <aside class="panel salary"><h2>Salary context</h2><p><strong>India</strong><br>{{ career.india_salary }}</p><p><strong>Worldwide</strong><br>{{ career.global_salary }}</p><small>These are starter-level illustrative notes, not verified salary quotations. Actual pay varies by location, employer, skills and experience.</small></aside>
+</div>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">YOUR NEXT STEPS</p><h2>Beginner learning roadmap</h2><p>Work through these steps at your own pace. Log in to save your progress.</p></div></div>
+  <div class="roadmap">
+  {% for step in steps %}<div class="roadmap-step"><div class="step-number">{{ step.step_number }}</div><div class="step-content"><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div><form method="post" action="{{ url_for('toggle_progress', step_id=step.id) }}"><button class="button {{ 'completed' if step.id in done_ids else 'secondary' }}">{{ '✓ Completed' if step.id in done_ids else 'Mark complete' }}</button></form></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

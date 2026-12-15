@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Explore Careers | CareerCompass{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">CAREER LIBRARY</p><h1>Explore careers</h1><p>Start with a field, a skill or a job title. You can explore without having a career in mind.</p></div>
+<form class="searchbar" method="get"><input name="q" value="{{ q }}" placeholder="Search roles, skills or interests..."><select name="category"><option value="">All categories</option>{% for cat in categories %}<option value="{{ cat }}" {% if selected==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="button primary">Search</button></form>
+<div class="career-grid">
+{% for c in careers %}<a class="career-card" href="{{ url_for('career_detail', career_id=c.id) }}"><span class="pill">{{ c.category }}</span><h3>{{ c.title }}</h3><p>{{ c.summary }}</p><span class="card-link">View career →</span></a>{% else %}<p>No matching careers yet. Try a different search.</p>{% endfor %}
+</div>
+{% endblock %}

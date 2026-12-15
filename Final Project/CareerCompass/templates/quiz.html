@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Career Discovery Quiz | CareerCompass{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">A STARTING POINT, NOT A LABEL</p><h1>What kind of work interests you?</h1><p>Choose the option that sounds most interesting. There are no right or wrong answers.</p></div>
+<form method="post" class="quiz-form">
+{% for question, options in questions %}{% set q_index = loop.index0 %}<section class="panel quiz-question"><p class="eyebrow">QUESTION {{ loop.index }} OF {{ questions|length }}</p><h2>{{ question }}</h2><div class="option-grid">{% for label,value in options %}<label class="quiz-option"><input type="radio" name="q{{ q_index }}" value="{{ value }}" required><span>{{ label }}</span></label>{% endfor %}</div></section>{% endfor %}
+<button class="button primary">Show my career ideas →</button></form>
+{% endblock %}

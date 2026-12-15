@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Your Career Ideas | CareerCompass{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR EXPLORATION STARTS HERE</p><h1>Career ideas to explore</h1><p>These suggestions reflect the interests you selected. They are possibilities to investigate, not a fixed assessment of your future.</p></div>
+<div class="career-grid">{% for c in results %}<a class="career-card" href="{{ url_for('career_detail',career_id=c.id) }}"><span class="pill">{{ c.category }}</span><h3>{{ c.title }}</h3><p>{{ c.summary }}</p><span class="card-link">Explore this path →</span></a>{% else %}<div class="panel"><p>We couldn't find a close match in this starter career library. Browse all careers to explore more.</p><a href="{{ url_for('careers') }}">Browse careers →</a></div>{% endfor %}</div>
+<a class="button secondary" href="{{ url_for('quiz') }}">Retake quiz</a>
+{% endblock %}

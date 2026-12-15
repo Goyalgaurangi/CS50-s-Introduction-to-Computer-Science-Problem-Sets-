@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard | CareerCompass{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>My dashboard</h1><p>Keep your career ideas and learning progress together.</p></div>
+<div class="stats"><div class="stat-card"><strong>{{ saved|length }}</strong><span>Saved careers</span></div><div class="stat-card"><strong>{{ completed }}</strong><span>Roadmap steps completed</span></div></div>
+<section class="section"><h2>Saved careers</h2><div class="career-grid">{% for c in saved %}<a class="career-card" href="{{ url_for('career_detail',career_id=c.id) }}"><span class="pill">{{ c.category }}</span><h3>{{ c.title }}</h3><p>{{ c.summary }}</p><span class="card-link">Continue exploring →</span></a>{% else %}<p>You haven't saved any careers yet. Browse the career library to get started.</p>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}CareerCompass | Find a path that fits you{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">YOUR FUTURE, MADE CLEARER</p>
+    <h1>Not sure what career to choose? <span>Start exploring.</span></h1>
+    <p class="hero-copy">Understand real job roles, discover paths that interest you, and take your next learning step — without needing to know where to begin.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('careers') }}">Explore careers</a>
+      <a class="button secondary" href="{{ url_for('quiz') }}">Take the career quiz</a>
+    </div>
+  </div>
+  <div class="hero-art"><div class="orbit">✦</div><div class="art-card"><span>DISCOVER</span><strong>Your next possibility</strong><small>Skills · Roles · Roadmaps</small></div></div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">EXPLORE BY INTEREST</p><h2>Find a field that sparks curiosity</h2></div><a href="{{ url_for('careers') }}">View all careers →</a></div>
+  <div class="category-grid">
+    {% for category in categories %}<a class="category-card" href="{{ url_for('careers', category=category) }}"><span class="category-icon">{{ {'Technology':'⌘','Design':'✳','Business':'↗','Finance':'＄','Education':'▤','Engineering':'⚙'}.get(category,'✦') }}</span><strong>{{ category }}</strong><small>Explore roles →</small></a>{% endfor %}
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">A PLACE TO START</p><h2>Popular career paths</h2></div><a href="{{ url_for('careers') }}">Explore all →</a></div>
+  <div class="career-grid">
+    {% for c in featured %}<a class="career-card" href="{{ url_for('career_detail', career_id=c.id) }}"><span class="pill">{{ c.category }}</span><h3>{{ c.title }}</h3><p>{{ c.summary }}</p><span class="card-link">Explore role →</span></a>{% endfor %}
+  </div>
+</section>
+<section class="callout"><div><p class="eyebrow">A LITTLE GUIDANCE GOES A LONG WAY</p><h2>Explore first. Decide with confidence.</h2><p>Take a short quiz, compare possibilities and build a learning roadmap at your own pace.</p></div><a class="button light" href="{{ url_for('quiz') }}">Discover career ideas</a></section>
+{% endblock %}
