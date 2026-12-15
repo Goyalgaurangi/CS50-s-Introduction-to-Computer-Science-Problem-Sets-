@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+    --ink: #20201f;
+    --muted: #777672;
+    --line: #e9e8e4;
+    --soft: #f7f7f5;
+    --accent: #a18b70;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+.navbar { padding: 1rem 0; }
+.navbar-brand { color: var(--ink); letter-spacing: -0.04em; font-size: 1.35rem; }
+.nav-link { color: #686762; margin-left: 1.2rem; font-size: 0.93rem; }
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.dot { color: var(--accent); }
+
+.hero {
+    min-height: 570px;
+    padding-top: 135px;
+    padding-bottom: 90px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 1.2rem;
+}
+
+.hero h1, .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.7rem);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.hero h1 span, .page-title span { color: #9a8975; }
+.hero-copy { color: var(--muted); font-size: 1.15rem; max-width: 590px; margin-top: 1.4rem; }
+.hello-message { color: var(--accent); min-height: 1.5rem; margin-top: 1rem; font-weight: 600; }
+.hero-note { display: flex; align-items: center; gap: 0.8rem; margin-top: 3.5rem; color: var(--muted); font-size: 0.9rem; }
+.hero-note p { margin: 0; }
+.note-line { display: inline-block; width: 35px; height: 1px; background: var(--accent); }
+
+.section-space { padding-top: 45px; padding-bottom: 95px; }
+.section-heading { margin-bottom: 2rem; }
+.section-heading h2 { font-family: 'Playfair Display', serif; font-size: 2.3rem; }
+.info-card, .interest-card { border: 1px solid var(--line); border-radius: 14px; padding: 2rem; background: #fff; transition: transform 180ms ease, box-shadow 180ms ease; }
+.info-card:hover, .interest-card:hover { transform: translateY(-4px); box-shadow: 0 14px 35px rgba(0,0,0,0.05); }
+.card-number { color: #aaa49a; font-size: 0.78rem; }
+.info-card h3, .interest-card h2 { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin: 1.3rem 0 0.8rem; }
+.info-card p, .interest-card p { color: var(--muted); font-size: 0.95rem; }
+.info-card a { color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 700; }
+.info-card a span { color: var(--accent); margin-left: 0.3rem; }
+
+.page-main { padding-top: 100px; padding-bottom: 70px; min-height: 75vh; }
+.page-title { font-size: clamp(2.8rem, 6vw, 4.8rem); margin-bottom: 2.5rem; }
+.content-narrow { max-width: 720px; }
+.content-narrow p { color: #666560; margin-bottom: 1.2rem; }
+.lead-copy { color: var(--ink) !important; font-size: 1.25rem; line-height: 1.65; }
+.quote-card { max-width: 720px; background: var(--soft); border-left: 3px solid var(--accent); padding: 1.7rem 2rem; margin-top: 2.5rem; }
+.quote-card p { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin: 0; }
+.interest-grid { margin-top: 2.5rem; }
+.interest-symbol { color: var(--accent); font-size: 2rem; }
+.steps-panel { background: var(--soft); border-radius: 14px; padding: 2rem; max-width: 760px; margin-top: 2.5rem; }
+.steps-panel ol { list-style: none; padding: 0; margin: 0; }
+.steps-panel li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.steps-panel li:last-child { border-bottom: 0; }
+.steps-panel li span { color: var(--accent); font-size: 0.78rem; font-weight: 700; margin-right: 1rem; }
+.page-links { display: flex; justify-content: space-between; max-width: 760px; margin-top: 4rem; }
+.page-links a, .footer a { color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+.page-links a:hover, .footer a:hover { color: var(--accent); }
+
+.footer { border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.85rem; }
+.footer p { margin: 0; }
+
+@media (max-width: 767px) {
+    .nav-link { margin-left: 0; }
+    .hero { min-height: auto; padding-top: 90px; padding-bottom: 70px; }
+    .hero h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+    .page-main { padding-top: 70px; }
+    .info-card, .interest-card { padding: 1.5rem; }
+    .footer { flex-direction: column; }
+    .page-links { margin-top: 3rem; }
+}
+
+.hobby-note { margin-top: 2.5rem; }
+.hobby-heading { font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 1rem; }
