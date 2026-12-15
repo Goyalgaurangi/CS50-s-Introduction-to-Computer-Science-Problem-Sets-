@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+
+                // Part 1: Multiple Choice
+                let buttons = document.querySelectorAll('.answer');
+
+                buttons.forEach(function(button) {
+                    button.addEventListener('click', function() {
+
+                        let feedback = document.querySelector('#feedback');
+
+                        buttons.forEach(function(btn) {
+                            btn.style.backgroundColor = '';
+                        });
+
+                        if (button.innerHTML === 'Mars') {
+                            button.style.backgroundColor = 'green';
+                            feedback.innerHTML = 'Correct!';
+                        } else {
+                            button.style.backgroundColor = 'red';
+                            feedback.innerHTML = 'Incorrect';
+                        }
+                    });
+                });
+
+                // Part 2: Free Response
+                document.querySelector('#check').addEventListener('click', function() {
+
+                    let answer = document.querySelector('#answer').value.trim().toLowerCase();
+                    let feedback = document.querySelector('#feedback2');
+
+                    if (answer === 'pacific ocean') {
+                        document.querySelector('#answer').style.backgroundColor = 'green';
+                        feedback.innerHTML = 'Correct!';
+                    } else {
+                        document.querySelector('#answer').style.backgroundColor = 'red';
+                        feedback.innerHTML = 'Incorrect';
+                    }
+                });
+            });
+        </script>
+    </head>
+
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+
+            <div class="section">
+                <h2>Part 1: Multiple Choice</h2>
+                <hr>
+
+                <h3>Which planet is known as the Red Planet?</h3>
+
+                <button class="answer">Venus</button>
+                <button class="answer">Mars</button>
+                <button class="answer">Jupiter</button>
+                <button class="answer">Mercury</button>
+
+                <p id="feedback"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+
+                <h3>What is the largest ocean on Earth?</h3>
+
+                <input type="text" id="answer">
+                <button id="check">Check Answer</button>
+
+                <p id="feedback2"></p>
+            </div>
+
+        </div>
+    </body>
+</html>
