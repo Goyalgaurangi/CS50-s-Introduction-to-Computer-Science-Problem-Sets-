@@ -1,0 +1,36 @@
+CS50 Homepage - Specification
+
+HTML tags used (10 or more):
+1. <nav> - navigation bar linking all pages
+2. <main> - main content of each page
+3. <section> - groups related page content
+4. <div> - layout and content grouping
+5. <ul> - navigation links list
+6. <li> - individual navigation items
+7. <a> - links between the four pages
+8. <h1> - main page heading
+9. <h2> - section and card headings
+10. <p> - paragraphs and descriptions
+11. <article> - independent information cards
+12. <button> - interactive greeting button
+13. <footer> - page footer
+14. <ol> - ordered list of current focus areas
+15. <span> - small inline text styling
+
+CSS properties used:
+1. color
+2. background
+3. font-family
+4. margin
+5. padding
+6. border
+7. border-radius
+8. font-size
+9. display
+10. min-height
+
+JavaScript:
+JavaScript adds a click interaction to the "Say hello" button, displaying a greeting and changing the button's text and style.
+
+Bootstrap:
+Bootstrap is used for the responsive navigation bar, mobile menu, grid layout, spacing, and button styling.
